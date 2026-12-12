@@ -11,9 +11,10 @@ const { mockFindUsersByEmail, mockEmitClientAuthEvent } = vi.hoisted(() => ({
 }))
 
 vi.mock('@open-mercato/core/modules/auth/services/authService', () => ({
-  AuthService: vi.fn().mockImplementation(() => ({
-    findUsersByEmail: mockFindUsersByEmail,
-  })),
+  // A `function`, not an arrow: vitest 4 mocks called with `new` must be constructible.
+  AuthService: vi.fn(function () {
+    return { findUsersByEmail: mockFindUsersByEmail }
+  }),
 }))
 
 vi.mock('@open-mercato/shared/lib/encryption/toggles', () => ({
