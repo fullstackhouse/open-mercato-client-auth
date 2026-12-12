@@ -7,10 +7,10 @@ const { mockFindUserByEmail, mockVerifyPassword } = vi.hoisted(() => ({
 }))
 
 vi.mock('@open-mercato/core/modules/auth/services/authService', () => ({
-  AuthService: vi.fn().mockImplementation(() => ({
-    findUserByEmail: mockFindUserByEmail,
-    verifyPassword: mockVerifyPassword,
-  })),
+  // A `function`, not an arrow: vitest 4 mocks called with `new` must be constructible.
+  AuthService: vi.fn(function () {
+    return { findUserByEmail: mockFindUserByEmail, verifyPassword: mockVerifyPassword }
+  }),
 }))
 
 const em = {} as unknown as EntityManager

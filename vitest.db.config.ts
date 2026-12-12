@@ -7,10 +7,11 @@ import { defineConfig } from 'vitest/config'
 const omSrc = (pkg: string) => path.resolve(__dirname, `node_modules/@open-mercato/${pkg}/src`)
 
 export default defineConfig({
-  esbuild: {
-    tsconfigRaw: {
-      compilerOptions: { experimentalDecorators: true, useDefineForClassFields: false },
-    },
+  // Same transform as vitest.config.ts: legacy decorators, useDefineForClassFields: false.
+  oxc: {
+    decorator: { legacy: true },
+    typescript: { removeClassFieldsWithoutInitializer: true },
+    assumptions: { setPublicClassFields: true },
   },
   resolve: {
     alias: [

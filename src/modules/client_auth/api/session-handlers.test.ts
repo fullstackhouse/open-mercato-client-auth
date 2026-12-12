@@ -6,9 +6,10 @@ const { mockRefreshFromSessionToken, mockToUserView } = vi.hoisted(() => ({
 }))
 
 vi.mock('@open-mercato/core/modules/auth/services/authService', () => ({
-  AuthService: vi.fn().mockImplementation(() => ({
-    refreshFromSessionToken: mockRefreshFromSessionToken,
-  })),
+  // A `function`, not an arrow: vitest 4 mocks called with `new` must be constructible.
+  AuthService: vi.fn(function () {
+    return { refreshFromSessionToken: mockRefreshFromSessionToken }
+  }),
 }))
 
 vi.mock('@open-mercato/shared/lib/di/container', () => ({

@@ -10,14 +10,12 @@ const omSrc = (pkg: string) =>
   path.resolve(__dirname, `node_modules/@open-mercato/${pkg}/src`)
 
 export default defineConfig({
-  // MikroORM entities in @open-mercato sources use legacy decorators.
-  esbuild: {
-    tsconfigRaw: {
-      compilerOptions: {
-        experimentalDecorators: true,
-        useDefineForClassFields: false,
-      },
-    },
+  // MikroORM entities in @open-mercato sources use legacy decorators. Vite 8 transforms with
+  // oxc: these options are its form of experimentalDecorators + useDefineForClassFields: false.
+  oxc: {
+    decorator: { legacy: true },
+    typescript: { removeClassFieldsWithoutInitializer: true },
+    assumptions: { setPublicClassFields: true },
   },
   resolve: {
     alias: [
